@@ -1,0 +1,1065 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>鹿先森行动日志 | 鹿途AI智能体</title>
+  <meta name="description" content="鹿先森，公众号「鹿途AI智能体」主理人，破局行动家/斑马AI合伙人，90后奶爸，高级软件工程师，记录从裁员低谷到 AI 实战派 IP 的行动日志。">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap");
+
+    :root {
+      --void: oklch(15% 0.025 118);
+      --void-2: oklch(20% 0.034 118);
+      --panel: oklch(24% 0.038 118);
+      --panel-2: oklch(30% 0.045 116);
+      --paper: oklch(93% 0.02 91);
+      --paper-dim: oklch(80% 0.035 94);
+      --muted: oklch(68% 0.035 105);
+      --line: oklch(43% 0.055 116);
+      --lime: oklch(78% 0.17 136);
+      --ember: oklch(69% 0.18 42);
+      --red: oklch(61% 0.19 28);
+      --blueprint: oklch(73% 0.09 205);
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+      --space-4xl: 96px;
+      --radius: 8px;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--paper);
+      background:
+        linear-gradient(90deg, color-mix(in oklch, var(--line) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(0deg, color-mix(in oklch, var(--line) 34%, transparent) 1px, transparent 1px),
+        radial-gradient(circle at 8% 12%, color-mix(in oklch, var(--lime) 18%, transparent) 0 18rem, transparent 18.4rem),
+        radial-gradient(circle at 85% 22%, color-mix(in oklch, var(--ember) 18%, transparent) 0 22rem, transparent 22.4rem),
+        var(--void);
+      background-size: 44px 44px, 44px 44px, auto, auto, auto;
+      font-family: "Chivo", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.68;
+      font-kerning: normal;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid color-mix(in oklch, var(--line) 65%, transparent);
+      background: color-mix(in oklch, var(--void) 86%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--lime);
+      border-radius: 50%;
+      color: var(--void);
+      background: var(--lime);
+      box-shadow: 0 0 0 5px color-mix(in oklch, var(--lime) 16%, transparent);
+    }
+
+    .brand-mark svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: clamp(18px, 3vw, 36px);
+      color: var(--paper-dim);
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a:hover {
+      color: var(--lime);
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: 0 var(--space-lg);
+      border: 1px solid var(--paper);
+      border-radius: 999px;
+      color: var(--void);
+      background: var(--paper);
+      font-weight: 900;
+      box-shadow: 0 9px 0 color-mix(in oklch, var(--paper) 12%, transparent);
+      transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 0 color-mix(in oklch, var(--paper) 10%, transparent);
+    }
+
+    .button.ghost {
+      color: var(--paper);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding: clamp(48px, 8vw, 88px) 0 var(--space-3xl);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: 0 0 var(--space-lg);
+      color: var(--lime);
+      font-size: 0.9rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 100%;
+      font-size: clamp(3rem, 6vw, 6.6rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    h1 span {
+      display: inline-block;
+      width: max-content;
+      max-width: 100%;
+      white-space: nowrap;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      margin-top: var(--space-lg);
+      color: var(--paper-dim);
+      font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+    }
+
+    .hero-copy strong {
+      color: var(--lime);
+      font-weight: 900;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .status-board {
+      position: relative;
+      padding: var(--space-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, color-mix(in oklch, var(--panel) 94%, transparent), var(--void-2));
+      box-shadow: 0 28px 80px color-mix(in oklch, black 24%, transparent);
+      overflow: hidden;
+    }
+
+    .status-board::before {
+      content: "ACTION_LOG";
+      position: absolute;
+      right: var(--space-md);
+      top: var(--space-md);
+      color: color-mix(in oklch, var(--lime) 50%, transparent);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .portrait-panel {
+      position: relative;
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 30% 22%, color-mix(in oklch, var(--lime) 38%, transparent) 0 5.8rem, transparent 6rem),
+        radial-gradient(circle at 78% 24%, color-mix(in oklch, var(--ember) 42%, transparent) 0 4.8rem, transparent 5rem),
+        linear-gradient(135deg, color-mix(in oklch, var(--panel-2) 80%, black), color-mix(in oklch, var(--void) 78%, var(--blueprint)));
+    }
+
+    .portrait-panel::before,
+    .portrait-panel::after {
+      content: "";
+      position: absolute;
+      border: 1px solid color-mix(in oklch, var(--paper) 23%, transparent);
+      border-radius: 999px;
+    }
+
+    .portrait-panel::before {
+      width: 260px;
+      height: 260px;
+      transform: rotate(-14deg);
+    }
+
+    .portrait-panel::after {
+      width: 330px;
+      height: 180px;
+      transform: rotate(18deg);
+    }
+
+    .avatar-photo {
+      position: relative;
+      z-index: 1;
+      width: min(92%, 290px);
+      aspect-ratio: 1;
+      display: block;
+      object-fit: cover;
+      border: 1px solid color-mix(in oklch, var(--paper) 58%, transparent);
+      border-radius: 50%;
+      box-shadow:
+        0 18px 24px color-mix(in oklch, black 30%, transparent),
+        0 0 0 8px color-mix(in oklch, var(--lime) 14%, transparent);
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: min(92%, 320px);
+      filter: drop-shadow(0 18px 18px color-mix(in oklch, black 30%, transparent));
+      display: none;
+    }
+
+    .badge {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--lime);
+      border-radius: 50%;
+      color: var(--void);
+      background: var(--lime);
+    }
+
+    .badge svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .terminal-lines {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      font-weight: 800;
+    }
+
+    .terminal-line {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px dashed color-mix(in oklch, var(--line) 74%, transparent);
+    }
+
+    .terminal-line span:first-child {
+      color: var(--muted);
+    }
+
+    .terminal-line span:last-child {
+      color: var(--ember);
+      text-align: right;
+    }
+
+    .qr-card {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      border: 1px solid color-mix(in oklch, var(--lime) 48%, transparent);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--lime) 9%, transparent);
+    }
+
+    .qr-placeholder {
+      width: 108px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--paper);
+      border-radius: 6px;
+      color: var(--void);
+      background:
+        linear-gradient(90deg, var(--void) 10px, transparent 10px 18px, var(--void) 18px 26px, transparent 26px),
+        linear-gradient(var(--void) 10px, transparent 10px 18px, var(--void) 18px 26px, transparent 26px),
+        var(--paper);
+      background-size: 36px 36px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .qr-image {
+      width: 108px;
+      aspect-ratio: 1;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--paper);
+      border-radius: 6px;
+      background: var(--paper);
+    }
+
+    .qr-card b {
+      display: block;
+      color: var(--lime);
+      font-size: 1.12rem;
+      line-height: 1.2;
+    }
+
+    .qr-card span {
+      display: block;
+      margin-top: var(--space-xs);
+      color: var(--paper-dim);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+      max-width: 720px;
+    }
+
+    .metric {
+      min-height: 126px;
+      padding: var(--space-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--panel) 86%, transparent);
+    }
+
+    .metric b {
+      display: block;
+      color: var(--lime);
+      font-size: clamp(1.65rem, 4vw, 2.75rem);
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: var(--space-sm);
+      color: var(--paper-dim);
+      line-height: 1.45;
+    }
+
+    section {
+      padding: var(--space-4xl) 0;
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .section-head h2 {
+      max-width: 11ch;
+      font-size: clamp(2.2rem, 7vw, 5.7rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 68ch;
+      color: var(--paper-dim);
+      font-size: 1.08rem;
+    }
+
+    .mission {
+      display: grid;
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .mission-lead {
+      padding: var(--space-xl);
+      border: 1px solid var(--lime);
+      border-radius: var(--radius);
+      color: var(--void);
+      background: var(--lime);
+    }
+
+    .mission-lead h2 {
+      max-width: 10ch;
+      font-size: clamp(2.3rem, 7vw, 5rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .mission-lead p {
+      margin-top: var(--space-lg);
+      color: color-mix(in oklch, var(--void) 82%, var(--forest, black));
+      font-weight: 700;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .rule {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .rule b {
+      color: var(--ember);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rule h3 {
+      font-size: 1.45rem;
+      line-height: 1.22;
+    }
+
+    .rule p {
+      color: var(--paper-dim);
+    }
+
+    .logbook {
+      background:
+        linear-gradient(180deg, color-mix(in oklch, var(--panel) 88%, transparent), color-mix(in oklch, var(--void) 90%, black));
+    }
+
+    .log-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .log-item {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--void) 48%, transparent);
+    }
+
+    .log-item time {
+      color: var(--lime);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-item h3 {
+      font-size: clamp(1.5rem, 4vw, 2.35rem);
+      line-height: 1.16;
+    }
+
+    .log-item p {
+      color: var(--paper-dim);
+    }
+
+    .playbook {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .play {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--panel) 82%, transparent);
+    }
+
+    .play h3 {
+      font-size: clamp(1.45rem, 4vw, 2.4rem);
+      line-height: 1.16;
+    }
+
+    .play p {
+      color: var(--paper-dim);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 var(--space-sm);
+      border: 1px solid color-mix(in oklch, var(--lime) 55%, transparent);
+      border-radius: 999px;
+      color: var(--lime);
+      background: color-mix(in oklch, var(--lime) 10%, transparent);
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .evidence {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .evidence-card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding: var(--space-xl);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .evidence-card strong {
+      color: var(--ember);
+      font-size: clamp(2rem, 7vw, 4.2rem);
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .evidence-card p {
+      color: var(--paper-dim);
+    }
+
+    .quote {
+      padding: var(--space-xl);
+      border: 1px solid var(--ember);
+      border-radius: var(--radius);
+      background: var(--ember);
+      color: var(--void);
+    }
+
+    .quote blockquote {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 5.2rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .quote p {
+      margin-top: var(--space-lg);
+      font-weight: 700;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-2xl);
+    }
+
+    .slot {
+      min-height: 220px;
+      display: grid;
+      align-content: end;
+      gap: var(--space-xs);
+      padding: var(--space-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        repeating-linear-gradient(135deg, color-mix(in oklch, var(--line) 58%, transparent) 0 1px, transparent 1px 14px),
+        color-mix(in oklch, var(--panel) 88%, black);
+    }
+
+    .slot b {
+      color: var(--paper);
+      font-size: 1.2rem;
+    }
+
+    .slot span {
+      color: var(--muted);
+    }
+
+    .final {
+      padding-bottom: var(--space-4xl);
+    }
+
+    .final-card {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl);
+      border: 1px solid var(--lime);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, color-mix(in oklch, var(--panel) 84%, black), color-mix(in oklch, var(--lime) 16%, var(--void)));
+      box-shadow: 0 28px 80px color-mix(in oklch, black 24%, transparent);
+    }
+
+    .final-card h2 {
+      max-width: 12ch;
+      font-size: clamp(2.3rem, 8vw, 6rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .final-card p {
+      color: var(--paper-dim);
+      font-size: 1.08rem;
+    }
+
+    .contact-lines {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+
+    .contact-line {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px dashed color-mix(in oklch, var(--line) 78%, transparent);
+      font-weight: 900;
+    }
+
+    .contact-line span:last-child {
+      color: var(--lime);
+      text-align: right;
+    }
+
+    .identity-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      justify-content: flex-end;
+    }
+
+    .identity-badge {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 var(--space-sm);
+      border: 1px solid color-mix(in oklch, var(--lime) 52%, transparent);
+      border-radius: 999px;
+      color: var(--lime);
+      background: color-mix(in oklch, var(--lime) 9%, transparent);
+      white-space: nowrap;
+      font-weight: 900;
+    }
+
+    footer {
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: color-mix(in oklch, var(--void) 88%, black);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      font-weight: 800;
+    }
+
+    @media (min-width: 720px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .mission {
+        grid-template-columns: 0.88fr 1.12fr;
+      }
+
+      .log-list,
+      .evidence {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(340px, 0.72fr);
+      }
+
+      .section-head {
+        grid-template-columns: minmax(0, 0.72fr) minmax(320px, 0.58fr);
+        align-items: end;
+      }
+
+      .final-card {
+        grid-template-columns: 0.92fr 1fr;
+        align-items: end;
+      }
+    }
+
+    @media (max-width: 719px) {
+      .nav {
+        min-height: 66px;
+      }
+
+      .brand span:last-child {
+        max-width: 8ch;
+      }
+
+      .nav .button {
+        min-height: 42px;
+        padding: 0 var(--space-md);
+      }
+
+      .hero-actions,
+      .button {
+        width: 100%;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal-line,
+      .contact-line {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .terminal-line span:last-child,
+      .contact-line span:last-child {
+        text-align: left;
+      }
+
+      .identity-badges {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="主导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 24c-7-7-8-14-5-20m0 11H8m35 9c7-7 8-14 5-20m0 11h8" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 31c0-10 26-10 26 0 0 14-6 25-13 25S19 45 19 31Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M27 41h.1M37 41h.1M28 48c2 2 6 2 8 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>鹿途AI智能体</span>
+      </a>
+      <div class="nav-links">
+        <a href="#log">行动日志</a>
+        <a href="#playbook">打法</a>
+        <a href="#proof">证据</a>
+        <a href="#contact">连接</a>
+      </div>
+      <a class="button" href="#contact">关注公众号</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="kicker">Poju actionist / Zebra AI partner / Builder log</p>
+          <h1><span>普通程序员，</span><span>重启人生系统。</span></h1>
+          <p class="hero-copy">
+            我是<strong>鹿先森</strong>，公众号<strong>「鹿途AI智能体」</strong>主理人，也是<strong>破局行动家/斑马AI合伙人</strong>。没有大厂和名校光环，经历过裁员、焦虑和职业中年危机后，我用 AI 编程、智能体和持续输出，重新跑通自己的安全感与商业闭环。
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#log">进入行动日志</a>
+            <a class="button ghost" href="#playbook">看实战打法</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>5000+</b><span>2月单月新增公众号粉丝</span></div>
+            <div class="metric"><b>2000+</b><span>私域好友增长</span></div>
+            <div class="metric"><b>1W+</b><span>全网粉丝突破</span></div>
+            <div class="metric"><b>10+</b><span>OpenClaw专属交流群</span></div>
+          </div>
+        </div>
+
+        <aside class="status-board" aria-label="鹿先森状态面板">
+          <div class="portrait-panel">
+            <span class="badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 24c-7-7-8-14-5-20m0 11H8m35 9c7-7 8-14 5-20m0 11h8" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19 31c0-10 26-10 26 0 0 14-6 25-13 25S19 45 19 31Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M27 41h.1M37 41h.1M28 48c2 2 6 2 8 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <img class="avatar-photo" src="ai-blogger-personal-site-assets/avatar.jpg" alt="鹿先森 IP 头像">
+            <svg class="avatar" viewBox="0 0 360 360" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="skin2" x1="118" y1="92" x2="240" y2="276" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="oklch(88% 0.105 55)"/>
+                  <stop offset="1" stop-color="oklch(74% 0.12 38)"/>
+                </linearGradient>
+                <linearGradient id="hair2" x1="126" y1="52" x2="235" y2="142" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="oklch(29% 0.055 54)"/>
+                  <stop offset="1" stop-color="oklch(17% 0.04 55)"/>
+                </linearGradient>
+              </defs>
+              <path d="M108 317c9-44 134-44 144 0l14 43H94l14-43Z" fill="oklch(98% 0.012 92)"/>
+              <path d="M130 311v49M160 300v60M190 299v61M220 306v54M116 334h128" stroke="oklch(43% 0.025 240)" stroke-width="4" stroke-linecap="round" opacity=".82"/>
+              <path d="M122 298l38 22 20-20 20 20 38-22" fill="none" stroke="oklch(18% 0.035 65)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M118 154c-19-5-35 7-36 27-1 18 12 31 31 31m129-58c19-5 35 7 36 27 1 18-12 31-31 31" fill="url(#skin2)"/>
+              <path d="M104 135c0-48 35-80 76-80s76 32 76 80v56c0 50-34 90-76 90s-76-40-76-90v-56Z" fill="url(#skin2)"/>
+              <ellipse cx="124" cy="202" rx="20" ry="13" fill="oklch(72% 0.17 27 / .42)"/>
+              <ellipse cx="236" cy="202" rx="20" ry="13" fill="oklch(72% 0.17 27 / .42)"/>
+              <path d="M105 142c2-58 38-92 82-92 39 0 68 25 74 69-29-20-64-22-99-8-22 9-40 18-57 31Z" fill="url(#hair2)"/>
+              <path d="M121 110c18-29 45-46 82-49-12 13-30 24-54 33 31-16 61-20 90-11-14 13-35 21-65 25 27-4 52-2 75 9-18 10-44 14-78 13" fill="none" stroke="oklch(36% 0.075 54)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M123 158c15-10 32-10 45 0m68 0c-15-10-32-10-45 0" fill="none" stroke="oklch(18% 0.035 65)" stroke-width="8" stroke-linecap="round"/>
+              <rect x="115" y="164" width="58" height="43" rx="18" fill="oklch(98% 0.006 95 / .68)" stroke="oklch(18% 0.035 65)" stroke-width="8"/>
+              <rect x="187" y="164" width="58" height="43" rx="18" fill="oklch(98% 0.006 95 / .68)" stroke="oklch(18% 0.035 65)" stroke-width="8"/>
+              <path d="M173 181h14" stroke="oklch(18% 0.035 65)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="144" cy="184" r="8" fill="oklch(20% 0.04 55)"/>
+              <circle cx="216" cy="184" r="8" fill="oklch(20% 0.04 55)"/>
+              <circle cx="147" cy="181" r="2.4" fill="oklch(99% 0.01 95)"/>
+              <circle cx="219" cy="181" r="2.4" fill="oklch(99% 0.01 95)"/>
+              <path d="M171 207c7 6 12 6 19 0" fill="none" stroke="oklch(56% 0.115 38)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M147 226c14 20 51 20 66 0" fill="none" stroke="oklch(18% 0.035 65)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M154 229c16 8 36 8 52 0" fill="none" stroke="oklch(98% 0.01 92)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="292" cy="102" r="12" fill="oklch(69% 0.18 42)" stroke="oklch(18% 0.035 65)" stroke-width="3"/>
+              <path d="M280 110c-27 14-49 37-63 70" fill="none" stroke="oklch(98% 0.01 92 / .38)" stroke-width="3" stroke-dasharray="7 8"/>
+            </svg>
+          </div>
+          <div class="terminal-lines">
+            <div class="terminal-line"><span>role</span><span>破局行动家 / 斑马AI合伙人</span></div>
+            <div class="terminal-line"><span>channel</span><span>鹿途AI智能体</span></div>
+            <div class="terminal-line"><span>rule</span><span>绝不离开牌桌</span></div>
+          </div>
+          <div class="qr-card">
+            <img class="qr-image" src="ai-blogger-personal-site-assets/wechat-qr-clean.png" alt="鹿途AI智能体公众号二维码">
+            <div>
+              <b>扫码关注鹿途AI智能体</b>
+              <span>扫码关注公众号，获取 AI 智能体、AI 编程和实操教程更新。</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell mission">
+        <div class="mission-lead">
+          <p class="kicker">Name system</p>
+          <h2>鹿途，是一条要自己走出来的路。</h2>
+          <p>前半程按部就班，后半程借助 AI 的力量展翅飞翔。这个名字不是口号，是我在裁员、焦虑、家庭压力和职业危机之后，给自己写下的方向。</p>
+        </div>
+        <div class="rule-grid">
+          <article class="rule"><b>01</b><div><h3>不讲高深空洞理论</h3><p>只做能照着复现的 AI 实操指南。</p></div></article>
+          <article class="rule"><b>02</b><div><h3>输出就是能力证据</h3><p>让别人看见你，商单才会找到你。</p></div></article>
+          <article class="rule"><b>03</b><div><h3>从普通人视角出发</h3><p>我从零起步，所以知道大家缺的是手把手。</p></div></article>
+          <article class="rule"><b>04</b><div><h3>技术必须变成交付</h3><p>以斑马AI合伙人的身份，把工具、课程和服务落到真实结果。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="logbook" id="log">
+      <div class="shell">
+        <div class="section-head">
+          <h2>行动日志。</h2>
+          <p>这不是一条开挂路线，而是一个普通程序员被现实推到墙角后，用行动一点点把局面改写。</p>
+        </div>
+        <div class="log-list">
+          <article class="log-item"><time>2023</time><h3>裁员潮砸中，加入破局。</h3><p>账户余额、老人孩子、职业中年危机一起压过来。8 月参加破局线下大会，拿到签名书并合影，心里重新点起一团火。</p></article>
+          <article class="log-item"><time>2024</time><h3>把热门 AI 赛道基本试了一遍。</h3><p>AI 绘画、短视频带货、爆文写作、小红书内容、AI 代写都尝试过。虽然收效有限，但开始积累真实手感。</p></article>
+          <article class="log-item"><time>2025.01</time><h3>加入行动家，决定不再旁观。</h3><p>我给自己定下原则：绝不离开牌桌。看到圈内普通人拿到结果，我选择相信这条路。</p></article>
+          <article class="log-item"><time>2025</time><h3>从 Coze 到 AI 编程，找到主线。</h3><p>一边死磕技术，一边做公众号输出。Cursor 等 AI 编程工具融入工作后，效率提升非常明显。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="playbook">
+      <div class="shell">
+        <div class="section-head">
+          <h2>三套跑通过的打法。</h2>
+          <p>我不想只展示“我做了什么”，更想把这些路径拆成普通人能理解、能复用的打法。</p>
+        </div>
+        <div class="playbook">
+          <article class="play">
+            <h3>Coze 工作流自动生成软著材料</h3>
+            <p>客户原本想买模板，我继续挖掘真实痛点，最终交付完整流程、安装培训 Cursor，并收下第一笔 1000 元 AI 交付收入。</p>
+            <div class="tags"><span class="tag">Coze</span><span class="tag">软著材料</span><span class="tag">Cursor</span><span class="tag">1000元首单</span></div>
+          </article>
+          <article class="play">
+            <h3>Gemini 九宫格分镜图 + Seedance 2.0</h3>
+            <p>用 Gemini 免费生成九宫格分镜，再逆向推导分镜脚本，配合即梦平台生成视频。用“草稿倒推法”解决成本高和结果不可控。</p>
+            <div class="tags"><span class="tag">Gemini</span><span class="tag">Seedance 2.0</span><span class="tag">即梦</span><span class="tag">视频商单</span></div>
+          </article>
+          <article class="play">
+            <h3>OpenClaw 部署与多 Agent 指南</h3>
+            <p>春节期间死磕 OpenClaw，写出云服务器免费部署教程，帮助 500+ 朋友领取腾讯云免费服务器，后续指南被飞书官方知识库收录。</p>
+            <div class="tags"><span class="tag">OpenClaw</span><span class="tag">多Agent</span><span class="tag">飞书知识库</span><span class="tag">社群增长</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="shell">
+        <div class="section-head">
+          <h2>结果不是突然来的。</h2>
+          <p>它来自持续输出价值，让别人能“看见”你。个人 IP 不是包装出来的，是一次次交付留下的证据。</p>
+        </div>
+        <div class="evidence">
+          <div class="evidence-card"><strong>1000元</strong><p>第一单 AI 工作流交付，解决客户繁琐流程，并建立长期合作关系。</p></div>
+          <div class="evidence-card"><strong>500+</strong><p>朋友通过 OpenClaw 教程成功领取腾讯云免费服务器。</p></div>
+          <div class="evidence-card"><strong>5000+</strong><p>2 月公众号单月新增粉丝，超过过去一年全部积累。</p></div>
+          <div class="evidence-card"><strong>清华园</strong><p>受邀做「OpenClaw 赋能自媒体创作」分享。</p></div>
+        </div>
+
+        <div class="slots" aria-label="可替换图片位置">
+          <div class="slot"><b>破局线下大会</b><span>替换为签名书与合影照片</span></div>
+          <div class="slot"><b>视频商单定金</b><span>替换为客户沟通或付款截图</span></div>
+          <div class="slot"><b>清华大学科技园分享</b><span>替换为现场分享照片</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell quote">
+        <blockquote>赚钱的核心，就是信息差。</blockquote>
+        <p>但信息差不是投机。对我来说，它来自持续学习、快速实践、真实输出，以及把经验整理成别人能用的东西。</p>
+      </div>
+    </section>
+
+    <section class="final" id="contact">
+      <div class="shell final-card">
+        <div>
+          <p class="kicker">Stay on the table</p>
+          <h2>和我一起，继续留在 AI 牌桌上。</h2>
+        </div>
+        <div>
+          <p>如果你也想做智能体、AI 编程、自媒体内容、工作流交付或个人 IP，我会以「鹿途AI智能体」主理人和破局行动家/斑马AI合伙人的身份，持续记录最接地气的实操方法。</p>
+          <div class="contact-lines">
+            <div class="contact-line"><span>公众号</span><span>鹿途AI智能体</span></div>
+            <div class="contact-line">
+              <span>身份</span>
+              <span class="identity-badges">
+                <span class="identity-badge">破局行动家</span>
+                <span class="identity-badge">斑马AI合伙人</span>
+              </span>
+            </div>
+            <div class="contact-line"><span>合作方向</span><span>教程共创 / 企业分享 / 工具培训 / AI交付</span></div>
+            <div class="contact-line"><span>我的信念</span><span>持续行动，绝不离开牌桌</span></div>
+          </div>
+          <div class="qr-card">
+            <img class="qr-image" src="ai-blogger-personal-site-assets/wechat-qr-clean.png" alt="鹿途AI智能体公众号二维码">
+            <div>
+              <b>关注公众号，拿实操指南</b>
+              <span>扫码进入「鹿途AI智能体」，持续获取接地气的 AI 实操指南。</span>
+            </div>
+          </div>
+          <a class="button" href="#top">回到顶部</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <span>© 2026 鹿先森 · 鹿途AI智能体</span>
+      <span>AI实操 / 智能体 / AI编程 / 个人IP</span>
+    </div>
+  </footer>
+</body>
+</html>

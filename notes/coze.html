@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Coze 把操作步骤写成软件说明 | 鹿途AI智能体</title>
+  <meta name="description" content="用导出销售月报的例子搭一个 Coze 工作流，学习怎样保留按钮原名、标出缺失信息，并对照界面验收说明初稿。">
+  <link rel="canonical" href="https://www.lu8ai.com/notes/coze">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="40" height="40" alt="">鹿途AI智能体</a>
+    <a class="back" href="../index.html#playbook">← 全部手记</a>
+  </div>
+</header>
+<main class="reading">
+<article>
+  <p class="topic">工作流 · Coze</p>
+  <h1><span>用 Coze 把操作步骤</span><span>写成软件说明</span></h1>
+  <p class="intro">同事问你怎么导出月报，你回了一句「选月份，点导出就行」。他又问「在哪个页面？导出来是什么格式？」这两点都该写进去。</p>
+  <img class="cover" width="960" height="448" src="../ai-blogger-personal-site-assets/coze.webp" alt="">
+
+  <h2>第一步，录下自己点了什么</h2>
+  <p>先挑一个功能，从打开页面写到看到结果。以报表工具为例。</p>
+  <blockquote>打开「销售月报」页面，在「月份」里选 2026 年 3 月，点「导出 Excel」。浏览器下载了一个 .xlsx 文件。</blockquote>
+  <p>按钮上写了「导出 Excel」，就把这几个字照抄下来。</p>
+
+  <h2>第二步，在 Coze 里接好三个节点</h2>
+  <ol>
+    <li><strong>开始</strong>　新建一个文本输入，命名为 steps，试运行时把上面那段操作记录填进去。</li>
+    <li><strong>大模型</strong>　把提示词放进模型节点，将开始节点的 steps 作为模型的输入变量，在【操作记录】处插入这个变量。</li>
+    <li><strong>结束</strong>　选择大模型生成的正文作为输出。要是拿到的还是原话，先检查这里是不是选成了 steps。</li>
+  </ol>
+
+  <section class="prompt">
+    <div class="prompt-head"><h2>试试这段提示词</h2><button type="button" class="copy" data-copy="prompt-text" hidden>复制提示词</button></div>
+    <p id="prompt-text">请根据操作记录，给第一次使用软件的同事写一段说明。
+先写功能名称，再写带编号的操作步骤，最后写用户能看到的结果。每步只写一个动作，保留页面、字段和按钮的原名。
+把具体月份标成示例。记录没有提到的权限、文件名和保存位置不要补写。影响操作但缺失的信息单列为「待确认」。
+操作记录如下
+【操作记录】</p>
+  </section>
+
+  <h2>第三步，拿初稿走一遍</h2>
+  <p>一份能用的初稿，大概会写成这样。</p>
+  <blockquote>导出销售月报<br>1. 打开「销售月报」页面。<br>2. 在「月份」中选择目标月份，例如 2026 年 3 月。<br>3. 点击「导出 Excel」。<br>浏览器会下载一个 .xlsx 文件。</blockquote>
+  <p>换一个月份，照着说明再做一遍。打开文件，看看里面的数据对应哪个月。再把原记录的按钮名删掉试一次，确认模型会把缺口列出来。通过测试后再整理其他功能。</p>
+</article>
+<nav class="more">
+  <a href="../index.html#contact">关注鹿途AI智能体</a>
+  <a href="storyboard.html">下一篇 · 九格分镜 →</a>
+</nav>
+</main>
+</body>
+</html>

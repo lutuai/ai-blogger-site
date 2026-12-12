@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Gemini 把一句话画成九格分镜 | 鹿途AI智能体</title>
+  <meta name="description" content="从雨夜回家煮面的小故事出发，学习怎样拆出九个动作、用 Gemini 生成九宫格分镜，并修正重复的镜头。">
+  <link rel="canonical" href="https://www.lu8ai.com/notes/storyboard">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="40" height="40" alt="">鹿途AI智能体</a>
+    <a class="back" href="../index.html#playbook">← 全部手记</a>
+  </div>
+</header>
+<main class="reading">
+<article>
+  <p class="topic">视频创作 · Gemini</p>
+  <h1><span>用 Gemini 把一句话</span><span>画成九格分镜</span></h1>
+  <p class="intro">「下雨天，一个人回家煮了碗面。」把这句话直接交给 AI 画九格，常见的情况是前几格都在下雨，下一格面就熟了。先把九个动作排好，你会更容易看出哪一格缺了。</p>
+  <img class="cover" width="960" height="448" src="../ai-blogger-personal-site-assets/storyboard.webp" alt="">
+
+  <h2>第一步，把故事拆成三行</h2>
+  <p>拿一张纸，画个九宫格。每行只推进一件事，每格留给一个看得见的动作。</p>
+  <ul>
+    <li><strong>回家</strong>　走到门前 → 收伞 → 开门。</li>
+    <li><strong>煮面</strong>　往锅里倒水 → 水沸腾 → 放入面条。</li>
+    <li><strong>吃面</strong>　把面捞进碗里 → 端上桌 → 吃第一口。</li>
+  </ul>
+  <p>「终于放松了」很难直接画出来。把最后一格改成「低头吃面，肩膀松下来」，人物的状态就有了落点。</p>
+
+  <h2>第二步，先固定几个好认的细节</h2>
+  <p>让 Gemini 画第一版时，先盯住人物的衣服、伞和碗。挑三样就够了，写得越细，回头要核对的东西越多。</p>
+
+  <section class="prompt">
+    <div class="prompt-head"><h2>试试这段提示词</h2><button type="button" class="copy" data-copy="prompt-text" hidden>复制提示词</button></div>
+    <p id="prompt-text">请画一张横向的 3×3 九宫格电影分镜图。九格等大，细白线分隔，无文字、无序号。按从左到右、从上到下的顺序，每格只表现一个动作。
+同一位短发青年，始终穿深蓝毛衣。门外是冷色雨夜，屋内是暖黄灯光。
+第一行画撑黄伞走到门前，收起黄伞，开门进屋。
+第二行画往锅里倒水，特写锅中水沸腾，把干面条放进锅里。
+第三行画把熟面捞进白碗，端着白碗走到桌边，坐下低头吃第一口面，肩膀放松。</p>
+  </section>
+
+  <h2>第三步，按看图的顺序验收</h2>
+  <p>把文字收起来，只看图。能不能一眼看出谁回了家、怎么煮的面、最后有没有吃上？再从头数一遍，尤其看第六格和第七格。下锅和出锅最容易被画成同一个动作。</p>
+  <p>如果两格太像，单独补一张第六格的近景就行。比如「一只手捏着一束笔直的干面，面条下端刚碰到沸水」。保留其余八格，用新图替换这一格，再看动作接不接得上。</p>
+</article>
+<nav class="more">
+  <a href="../index.html#contact">关注鹿途AI智能体</a>
+  <a href="agents.html">下一篇 · 三个助手合写一篇稿 →</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 OpenClaw 让三个助手合写一篇稿 | 鹿途AI智能体</title>
+  <meta name="description" content="用一则旧书交换会通知练习摘录、写稿与核对。先在单个对话里模拟，再把资料交给三个独立的 OpenClaw 助手。">
+  <link rel="canonical" href="https://www.lu8ai.com/notes/agents">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="40" height="40" alt="">鹿途AI智能体</a>
+    <a class="back" href="../index.html#playbook">← 全部手记</a>
+  </div>
+</header>
+<main class="reading">
+<article>
+  <p class="topic">智能体 · OpenClaw</p>
+  <h1><span>用 OpenClaw</span> <span>让三个助手合写一篇稿</span></h1>
+  <p class="intro">活动通知写着「可现场体验」，到了口播稿里，怎么就变成「免费体验」了？让三个助手分工时，记得保留每句话的出处。我们拿一则虚构通知试一遍。</p>
+  <img class="cover" width="960" height="448" src="../ai-blogger-personal-site-assets/agents.webp" alt="">
+
+  <h2>第一步，先在一个对话里试分工</h2>
+  <p>把下面这段话发到一个对话里。一个助手依次扮演三个角色，看看各自交出什么。这样做不会在 OpenClaw 里创建三个独立助手，也没有独立复核。</p>
+
+  <section class="prompt">
+    <div class="prompt-head"><h2>试试这段提示词</h2><button type="button" class="copy" data-copy="prompt-text" hidden>复制提示词</button></div>
+    <p id="prompt-text">请按顺序完成以下任务，分别展示三份结果。
+请资料助手逐条摘出通知里可以确认的事实，每条标上编号和原句。
+请写作助手只用这些事实写一段 60 字以内的口播稿。每句话末尾标上对应的事实编号。
+请核对助手把稿子逐句和原通知比较，列出缺乏依据的词句，解释原因，再给出删去编号的修订稿。
+原通知如下
+周六下午两点，社区书房举办旧书交换会。每人最多带三本书。现场可体验手工装订。</p>
+  </section>
+
+  <h2>第二步，把三份任务交给各自的助手</h2>
+  <p>如果你在 OpenClaw 里已经配置了三个独立助手，分别打开它们的对话。先手动传一轮，每次只发上面对应的那条任务和所需材料。</p>
+  <ol>
+    <li><strong>资料助手</strong>　发原通知。检查它有没有把「最多带三本」完整摘出来。</li>
+    <li><strong>写作助手</strong>　发带编号的事实清单。拿到稿子，先保留句末的编号。</li>
+    <li><strong>核对助手</strong>　发原通知、清单和稿子。只给它稿子，它就没法核对出处。</li>
+  </ol>
+  <p>这一步由你传递材料。三个助手能分别回复，并不表示它们已经能自动接力。</p>
+
+  <h2>第三步，故意放进两处错误</h2>
+  <p>把稿子改成「每人带三本书，还能免费体验手工装订」，再让核对助手检查。看看它能否指出两处问题。三本是上限，通知也没写是否收费。</p>
+  <blockquote>周六下午两点，社区书房有场旧书交换会。每人最多带三本书，现场还能体验手工装订。</blockquote>
+  <p>最后自己再读一遍，逐项核对时间、地点、数量和活动内容，确认无误再用。</p>
+</article>
+<nav class="more">
+  <a href="../index.html#contact">关注鹿途AI智能体</a>
+  <a href="coze.html">下一篇 · 写软件说明 →</a>
+</nav>
+</main>
+</body>
+</html>

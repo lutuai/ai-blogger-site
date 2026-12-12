@@ -77,11 +77,11 @@ test('online counts are by visitor and exclude hidden, ended and stale views',()
 test('game and follow click counts are per page view per target',()=>{
   const data=emptyLedger(),v=raw()
   log(data,v)
-  for(let i=0;i<3;i++)log(data,{...v,type:'action',actions:['sunbell','sunbell','fps','follow']})
+  for(let i=0;i<3;i++)log(data,{...v,type:'action',actions:['sunbell','sunbell','fps','sunbreak','follow']})
   const r=summarize(data,first,1)
-  assert.deepEqual(r.games.map(g=>g.clicks),[1,0,1])
+  assert.deepEqual(r.games.map(g=>g.clicks),[1,0,1,1])
   assert.equal(r.period.follows,1)
-  assert.equal(r.period.gameClicks,2)
+  assert.equal(r.period.gameClicks,3)
 })
 
 test('retries a write conflict, merges heartbeat and concurrent visits',async()=>{

@@ -57,7 +57,7 @@
     actions.add(key)
     post('action')
   }
-  const destinations = {'sunbell.lu8ai.com':'sunbell','everest.lu8ai.com':'everest','fps.lu8ai.com':'fps'}
+  const destinations = {'sunbell.lu8ai.com':'sunbell','everest.lu8ai.com':'everest','fps.lu8ai.com':'fps','sunbreak.lu8ai.com':'sunbreak'}
   function link(event){
     const a=event.target.closest('a')
     if(!a)return

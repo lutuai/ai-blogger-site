@@ -3,7 +3,7 @@ const esc = value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').
 let days=7,view='users',data=null,sequence=0,busy=false
 const clock=s=>s<60?s+' 秒':Math.floor(s/60)+' 分 '+s%60+' 秒'
 const labels={home:'主站首页',coze:'用 Coze 写软件说明',storyboard:'用 Gemini 画九格分镜',agents:'让三个助手合写一篇稿',
-  sunbell:'晴铃岛',everest:'珠峰极限攀登',fps:'雪境前线'}
+  sunbell:'晴铃岛',everest:'珠峰极限攀登',fps:'雪境前线',sunbreak:'日落湾'}
 const dateFmt = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'})
 const timeFmt = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 const n = v=>Number.isFinite(+v)?Math.max(0,+v):0

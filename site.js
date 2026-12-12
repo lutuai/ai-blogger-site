@@ -83,6 +83,7 @@ document.querySelectorAll("[data-copy]").forEach(button => {
     try {
       await navigator.clipboard.writeText(source.innerText.trim());
       button.textContent = "已复制";
+      document.dispatchEvent(new CustomEvent("lu8ai:copied", {detail: button.dataset.copy}));
     } catch {
       const selection = window.getSelection();
       selection.selectAllChildren(source);

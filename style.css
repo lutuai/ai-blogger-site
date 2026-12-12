@@ -366,3 +366,11 @@ img { max-width: 100%; object-fit: cover; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+#statistics { color: var(--muted); font-size: 13px; padding: 7px; }
+#statistics:disabled { cursor: default; }
+#statistics:enabled:hover { color: var(--green); text-decoration: underline; }
+@media(max-width:600px) {
+  .foot { flex-wrap:wrap; gap:8px; }
+  #statistics { order:3; text-align:left; padding-left:0; width:100%; }
+}

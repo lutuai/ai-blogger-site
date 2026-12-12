@@ -1,0 +1,14 @@
+{
+  "name": "lu8ai-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "dev": "node scripts/preview.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "@vercel/functions": "4.0.0"
+  }
+}

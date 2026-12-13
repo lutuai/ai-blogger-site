@@ -40,6 +40,7 @@ nav{gap:22px;font-size:14px}
 .primary:hover,#export:hover{background:#0c4936;color:white}
 #message{font-size:14px;color:#a4482c;margin-top:12px;min-height:24px}
 #dashboard{padding-top:30px}
+.coverage{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.6}
 .heading h1{font-size:30px;display:flex;align-items:center;gap:12px}
 #scope{color:#617a69;border-radius:50%;font:600 14px Arial;border:1.7px solid #839689;width:20px;height:20px}
 .controls{gap:10px}

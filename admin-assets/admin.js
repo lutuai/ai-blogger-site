@@ -14,6 +14,7 @@ const empty = text=>`<p class="empty">${text}</p>`
 const metric = (title,value,hint='')=>`<div class="metric"><span>${title}</span><strong>${value}</strong>${hint?`<small>${hint}</small>`:''}</div>`
 const duration = seconds=>n(seconds)>0?clock(Math.round(seconds)):'—'
 const short = day=>String(day).slice(5,10).replace('-','/')
+const coverageStart=['www.lu8ai.com','lu8ai.com'].includes(location.hostname)?'2026-12-13':null
 
 function graph() {
   const rows=data.trend
@@ -171,6 +172,10 @@ async function request({action,password,days:range=days}={}) {
     if(id!==sequence)return
     if(response.status===401){lock(action==='login'?'登录已过期，请重新登录。':'');return}
     if(!response.ok||!result)throw new Error(result?.error||'统计服务暂不可用，请稍后重试。')
+    // The server emits Beijing YYYY-MM-DD. Pre-migration placeholders are not measured zeroes.
+    if(coverageStart)result.trend=result.trend.filter(row=>row.date>=coverageStart)
+    $('.coverage').hidden=!coverageStart
+    $('#export').disabled=!result.trend.length
     days=range
     data=result
     render(result)
@@ -211,13 +216,13 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   graph()
 })
 $('#export').onclick=()=>{
-  if(!data)return
+  if(!data?.trend.length)return
   const keys=['visitors','newVisitors','views','reads','completions','copies','follows','gameClicks','avgSeconds']
   const lines=['日期,访客,新增访客,浏览量,阅读次数,读完次数,复制提示词,关注意向,游戏入口点击,平均停留秒数',
     ...data.trend.map(r=>[/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:'',...keys.map(k=>n(r[k]))].join(','))]
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/csv;charset=utf-8'}))
-  link.download='鹿途主站统计-'+days+'天-'+dateFmt.format(data.updatedAt).replaceAll('/','-')+'.csv'
+  link.download='鹿途主站统计-'+data.trend.length+'天-'+dateFmt.format(data.updatedAt).replaceAll('/','-')+'.csv'
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }

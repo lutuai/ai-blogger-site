@@ -6,9 +6,10 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="same-origin">
   <meta name="theme-color" content="#fffcf5">
-  <title>主站访问统计 · 鹿途AI智能体</title>
+  <title>全站数据看板 · 鹿途 AI</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/admin-assets/admin.css">
+  <script src="/admin-assets/game-detail.js" defer></script>
   <script src="/admin-assets/admin.js" defer></script>
 </head>
 <body>
@@ -19,8 +20,8 @@
   <main id="entry" class="shell">
     <div class="gate">
       <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>管理员登录</div>
-      <h1>主站访问统计</h1>
-      <p>查看实时访客、手记阅读和游戏入口点击。</p>
+      <h1>全站数据看板</h1>
+      <p>一次登录，查看鹿途 AI 主站和四款游戏的访问与游玩数据。</p>
       <form id="signin" method="post" hidden>
         <label for="username">用户名</label>
         <div class="field">
@@ -43,30 +44,30 @@
   </main>
 
   <main id="dashboard" class="shell" hidden>
+    <nav id="sites" aria-label="切换站点"></nav>
     <div class="row heading">
-      <h1>主站访问统计 <button id="scope" aria-label="查看统计说明" title="统计说明">?</button></h1>
+      <h1><span id="title">全站概览</span> <button id="scope" aria-label="查看统计说明" title="统计说明">?</button></h1>
       <div class="controls">
         <small id="stamp"></small>
         <button id="refresh" aria-label="立即刷新" title="立即刷新"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6m6 5a9 9 0 0 1-15 6l-3-3m0 6v-6h6"/></svg></button>
         <button id="export"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>导出 CSV</button>
       </div>
     </div>
-    <p id="warning" role="alert" hidden></p>
-    <p class="coverage" hidden>本页仅显示 12 月 13 日切换存储后采集的数据，早期记录暂不可用。</p>
-    <section id="summary" aria-label="实时和累计数据"></section>
     <div class="row filters">
       <div class="switch" role="group" aria-label="统计范围">
         <button data-days="1">今日</button><button data-days="7" aria-pressed="true">近 7 天</button><button data-days="30">近 30 天</button>
       </div>
-      <small>北京时间 · 每分钟更新</small>
+      <small>北京时间 · <button id="autoplay" aria-pressed="false">自动刷新已关</button></small>
     </div>
+    <p id="warning" role="alert" hidden></p>
+    <section id="summary" aria-label="关键数据"></section>
+    <section id="comparison" class="card" aria-label="各站点数据" hidden></section>
+    <div id="details">
     <div id="period"></div>
     <div class="layout">
       <section class="card trend">
         <div class="row"><h2>每日趋势</h2>
-          <div class="switch" role="group" aria-label="趋势指标">
-            <button data-view="users" aria-pressed="true">访问</button><button data-view="reads">阅读</button><button data-view="actions">互动</button>
-          </div>
+          <div id="views" class="switch" role="group" aria-label="趋势指标"></div>
         </div>
         <div id="graph"></div>
       </section>
@@ -74,7 +75,7 @@
         <div class="row"><h2>在线分布</h2><small id="region-count"></small></div>
         <div id="world"></div><div id="regions"></div>
       </section>
-      <section class="card all">
+      <section class="card all" id="page-panel">
         <div class="row"><h2>页面表现</h2><small>按浏览量排序</small></div>
         <small class="swipe">左右滑动查看更多指标</small>
         <div class="scroll" tabindex="0" aria-label="各页面的访问数据，可左右滚动">
@@ -82,18 +83,24 @@
           <tbody id="pages"></tbody></table>
         </div>
       </section>
-      <section class="card"><div class="row"><h2>访问来源</h2><small>按访客去重</small></div><div id="sources"></div></section>
-      <section class="card"><div class="row"><h2>游戏入口</h2><small>点击次数</small></div><div id="games"></div></section>
+      <section class="card" id="source-panel"><div class="row"><h2>访问来源</h2><small>按访客去重</small></div><div id="sources"></div></section>
+      <section class="card" id="games-panel"><div class="row"><h2>游戏入口</h2><small>点击次数</small></div><div id="games"></div></section>
+      <div id="panels"></div>
     </div>
+    </div>
+    <p class="coverage" hidden>仅展示 2026 年 12 月 13 日切换存储后采集的数据，切换前的历史记录暂不可用。</p>
     <footer><small id="since"></small><a href="/?stats=off">浏览主站并排除本标签页的访问 →</a></footer>
   </main>
   <dialog id="help" aria-labelledby="guide">
     <div class="row"><h2 id="guide">统计说明</h2><button id="dismiss" aria-label="关闭">×</button></div>
+    <div id="other-help"></div>
+    <div id="main-help">
     <p><b>访客和浏览量</b>　同一浏览器在所选时段只算一位访客。每次打开页面计一次浏览，按打开时的北京时间归类。清除浏览器数据或使用无痕模式会影响去重。</p>
     <p><b>在线和停留</b>　近 90 秒有活动且页面可见的浏览器计为在线。多个标签页只算一次。停留时间扣除后台时段，每 35 秒更新进度。地区根据请求所在国家或地区估算。</p>
     <p><b>阅读和互动</b>　浏览手记计一次阅读。正文滚动到 90% 且可见至少 10 秒，计为读完。成功复制提示词才计数。关注意向指点进公众号入口或复制公众号名称，无法确认实际关注。每次浏览中，同一动作或同一个游戏入口最多计一次。</p>
     <p><b>数据范围</b>　按区间内首次到访的来源域名统计，缺失来源归为直接访问。仅保留近 30 天明细，累计数字和匿名去重摘要长期保留。关闭统计、网络中断或内容拦截会造成漏计。</p>
     <p><b>排除自己的访问</b>　从这里返回主站会在当前标签页停用统计。访问 <a href="/?stats=on">重新开启统计的首页</a> 可恢复标签页统计。页脚的长期设置优先。</p>
+    </div>
   </dialog>
 </body>
 </html>

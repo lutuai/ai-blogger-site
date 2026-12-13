@@ -154,16 +154,17 @@ function lock(message='',unavailable=false) {
   for(const key of ['summary','period','graph','pages','games','region-count','sources','regions','world','since','stamp'])$('#'+key).replaceChildren()
 }
 
-async function request({action,password,days:range=days}={}) {
+async function request({action,username,password,days:range=days}={}) {
   const id=++sequence
   busy=true
   $('#refresh').disabled=$('#signin button[type=submit]').disabled=$('#retry').disabled=true
   if(action==='login')$('#message').textContent='正在验证…'
   try {
     if(action){
-      const response=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,password}),cache:'no-store',signal:AbortSignal.timeout(15000)})
+      const response=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,username,password}),cache:'no-store',signal:AbortSignal.timeout(15000)})
       if(id!==sequence)return
       if(!response.ok)throw new Error((await response.json().catch(()=>null))?.error||'操作失败，请重试。')
+      $('#username').value=''
       if(action==='logout'){lock();return}
       $('#password').value=''
     }
@@ -201,7 +202,7 @@ function reveal(show) {
 }
 $('#signin').onsubmit=e=>{
   e.preventDefault()
-  if(!busy)request({action:'login',password:$('#password').value})
+  if(!busy)request({action:'login',username:$('#username').value,password:$('#password').value})
 }
 $('#logout').onclick=()=>request({action:'logout'})
 $('#reveal').onclick=()=>reveal($('#password').type==='password')

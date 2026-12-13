@@ -22,11 +22,15 @@
       <h1>主站访问统计</h1>
       <p>查看实时访客、手记阅读和游戏入口点击。</p>
       <form id="signin" method="post" hidden>
-        <input type="text" name="username" autocomplete="username" value="lu8ai-admin" hidden readonly>
+        <label for="username">用户名</label>
+        <div class="field">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="128" placeholder="请输入用户名">
+        </div>
         <label for="password">管理密码</label>
         <div class="field">
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg>
-          <input id="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="请输入管理密码" spellcheck="false">
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="请输入管理密码" spellcheck="false">
           <button id="reveal" type="button" aria-label="显示密码"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-17 20 0-10 17-20 0Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="m3 3 18 18"/></svg></button>
         </div>
         <button class="primary" type="submit">进入数据看板 <span aria-hidden="true">→</span></button>

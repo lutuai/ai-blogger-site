@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {randomBytes,randomUUID} from 'node:crypto'
 import {applyEvent,compact,emptyLedger,parseEvent,summarize} from '../lib/ledger.js'
-import {createStatsHandler,memoryStore,verifyWithEverest} from '../lib/http.js'
+import {createStatsHandler,memoryStore} from '../lib/http.js'
 import {makeStore} from '../lib/storage.js'
 
 const visitor=randomUUID()
@@ -107,9 +107,9 @@ test('retries a write conflict, merges heartbeat and concurrent visits',async()=
 
 test('private stats, authentication, isolation, expiry and unconfigured service',async()=>{
   let time=first
-  const password=randomUUID()
+  const username=randomUUID(),password=randomUUID()
   const handler=createStatsHandler({store:memoryStore(),secret:randomBytes(32),now:()=>time,
-    verifyPassword:async value=>value===password})
+    verify:async (user,value)=>user===username && value===password})
   async function send(url,body,extra={},fn=handler){
     const headers={}
     const res={setHeader(k,v){headers[k]=v},end(payload){this.result=payload&&JSON.parse(payload)}}
@@ -119,9 +119,16 @@ test('private stats, authentication, isolation, expiry and unconfigured service'
   const stats='/api/stats'
   assert.equal((await send(stats)).code,401)
   assert.equal((await send(stats,null,{},createStatsHandler({}))).code,503)
-  assert.equal((await send(stats,{action:'login',password},{origin:'https://other.example'})).code,403)
-  assert.equal((await send(stats,{action:'login',password:'invalid'})).code,401)
-  const login=await send(stats,{action:'login',password})
+  const unconfigured=createStatsHandler({store:memoryStore(),secret:randomBytes(32)})
+  assert.equal((await send(stats,null,{},unconfigured)).code,503)
+  assert.equal((await send('/api/visit',raw(),{},unconfigured)).code,204)
+  assert.equal((await send(stats,{action:'login',username,password},{origin:'https://other.example'})).code,403)
+  for(const invalid of [{password},{username},{username:randomUUID(),password},{username,password:randomUUID()}]){
+    const denied=await send(stats,{action:'login',...invalid})
+    assert.equal(denied.code,401)
+    assert.equal(denied.headers['Set-Cookie'],undefined)
+  }
+  const login=await send(stats,{action:'login',username,password})
   assert.equal(login.code,200)
   const set=login.headers['Set-Cookie']
   assert.ok(['__Host-luadmin=','HttpOnly','Secure','SameSite=Strict','Max-Age=43200'].every(t=>set.includes(t)))
@@ -129,25 +136,22 @@ test('private stats, authentication, isolation, expiry and unconfigured service'
   assert.equal((await send('/api/visit',raw())).code,204)
   assert.equal((await send(stats+'?days=7',null,{cookie})).body.period.visitors,1)
   assert.equal((await send(stats+'?days=3',null,{cookie})).code,400)
+  const rotated=createStatsHandler({store:memoryStore(),secret:randomBytes(32),verify:async()=>true,now:()=>time})
+  assert.equal((await send(stats,null,{cookie},rotated)).code,401)
   assert.equal((await send(stats,{action:'logout'},{cookie})).headers['Set-Cookie'].includes('Max-Age=0'),true)
   time+=43200000
   assert.equal((await send(stats,null,{cookie})).code,401)
 })
-test('the verifier only trusts the fixed Everest endpoint and a valid success response',async t=>{
-  const secret=randomUUID()
-  let status=200,headers={'set-cookie':'__Host-evadmin=example; Secure; HttpOnly'}
-  t.mock.method(globalThis,'fetch',async(url,opts)=>{
-    assert.equal(url,'https://everest.lu8ai.com/api/stats')
-    assert.equal(opts.redirect,'error')
-    assert.equal(opts.credentials,'omit')
-    assert.deepEqual(JSON.parse(opts.body),{action:'login',password:secret})
-    return new Response(JSON.stringify({ok:true}),{status,headers})
-  })
-  assert.equal(await verifyWithEverest(secret),true)
-  headers={}
-  await assert.rejects(()=>verifyWithEverest(secret))
-  status=401
-  assert.equal(await verifyWithEverest(secret),false)
-  status=503
-  await assert.rejects(()=>verifyWithEverest(secret))
+test('rate limit runs before credential verification',async()=>{
+  let calls=0
+  const handle=createStatsHandler({store:memoryStore(),secret:randomBytes(32),
+    verify:async()=>{calls++;return false},now:()=>first})
+  for(let i=0;i<7;i++){
+    const req={url:'/api/stats',method:'POST',headers:{'content-type':'application/json'},
+      body:{action:'login',username:randomUUID(),password:randomUUID()}}
+    const res={setHeader(){},end(){}}
+    await handle(req,res)
+    assert.equal(res.statusCode,i<6?401:429)
+  }
+  assert.equal(calls,6)
 })

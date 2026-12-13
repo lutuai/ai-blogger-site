@@ -9,7 +9,7 @@ import './build.js'
 const password=process.env.PREVIEW_PASSWORD
 if(!password)throw new Error('Set PREVIEW_PASSWORD in the local preview process')
 const handler=createStatsHandler({store:memoryStore(),secret:randomBytes(32),secure:false,
-  verifyPassword:async input=>input===password})
+  verify:async (username,input)=>username==='admin' && input===password})
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.json':'application/json'}
 const {headers}=JSON.parse(await readFile('vercel.json','utf8'))
